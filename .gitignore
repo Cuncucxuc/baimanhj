@@ -1,0 +1,5 @@
+__pycache__/
+*.csv
+temp_code_file*
+temp_code_file_*
+.env

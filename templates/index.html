@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGuard AI - Phân tích Chất lượng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <h1>CodeGuard AI 🛡️</h1>
+            <p>Tải mã nguồn hoặc Dự án (.zip) lên, AI sẽ tự động "bắt mạch" lỗi!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Tải Lên Dự Án Hoặc File</h2>
+                <form id="upload-form">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="code_file" accept=".java,.py,.cpp,.cs,.js,.ts,.zip" required>
+                        <p id="file-name-display">Kéo thả file mã nguồn hoặc file .ZIP vào đây</p>
+                    </div>
+                    <button type="submit" id="submit-upload-btn">Quét Tự Động 🚀</button>
+                </form>
+            </div>
+
+            <div class="result-section hidden" id="result-section">
+                <div class="status-badge" id="status-badge">Đang phân tích...</div>
+                
+                <div id="metrics-extracted" class="metrics-info"></div>
+
+                <div class="project-bad-files hidden" id="project-bad-files">
+                    <h3>📁 Các File Bị Lỗi Trong Dự Án</h3>
+                    <ul id="bad-files-list"></ul>
+                </div>
+
+                <div class="loading-container hidden" id="loading-container">
+                    <div class="spinner"></div>
+                    <p>Gemini đang đọc toàn bộ code của bạn...</p>
+                </div>
+
+                <div class="ai-response hidden" id="ai-response">
+                    <h3 id="ai-title">💡 Đánh giá từ Chuyên gia (Gemini)</h3>
+                    <div id="ai-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
